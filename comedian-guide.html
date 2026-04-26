@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laugh Your Way to Stardom 🎤</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;900&family=Permanent+Marker&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow: #FFD600;
+      --red: #FF3B3B;
+      --black: #0D0D0D;
+      --white: #FFFDF0;
+      --orange: #FF6B00;
+      --green: #00C853;
+      --blue: #00B0FF;
+      --purple: #AA00FF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      width: 28px; height: 28px;
+      border: 3px solid var(--yellow);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease, background 0.2s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor.clicked { background: var(--yellow); transform: translate(-50%,-50%) scale(1.5); }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 60% 40%, #1a0a00 0%, #0D0D0D 70%);
+      overflow: hidden;
+    }
+
+    .spotlight {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,214,0,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      animation: spotPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes spotPulse {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    }
+
+    .mic-icon {
+      font-size: 5rem;
+      animation: bounce 1.5s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    .hero h1 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(3rem, 10vw, 8rem);
+      letter-spacing: 4px;
+      line-height: 1;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      margin: 1rem 0;
+      color: var(--yellow);
+      text-shadow: 6px 6px 0 var(--red), 12px 12px 0 #4a0000;
+      animation: titleWobble 4s ease-in-out infinite;
+    }
+
+    @keyframes titleWobble {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+
+    .hero-sub {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--orange);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .cta-btn {
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      padding: 1rem 3rem;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      border-radius: 4px;
+      cursor: none;
+      position: relative;
+      z-index: 2;
+      box-shadow: 6px 6px 0 var(--red);
+      transition: transform 0.1s, box-shadow 0.1s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .cta-btn:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 var(--red);
+    }
+
+    .floating-emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: float linear infinite;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ====== SECTIONS ====== */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      letter-spacing: 6px;
+      color: var(--orange);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ====== STEPS ====== */
+    .steps-section { position: relative; }
+
+    .steps-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      background: #161616;
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      animation: fadeSlideIn 0.6s ease both;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+      border-color: var(--yellow);
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(255,214,0,0.05));
+    }
+
+    .step-number {
+      font-family: 'Bangers', cursive;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--yellow);
+      opacity: 0.25;
+      min-width: 60px;
+    }
+
+    .step-content h3 {
+      font-family: 'Bangers', cursive;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: var(--yellow);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #ccc;
+    }
+
+    .step-tag {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 0.75rem;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-card:nth-child(1) { animation-delay: 0.1s; }
+    .step-card:nth-child(2) { animation-delay: 0.2s; }
+    .step-card:nth-child(3) { animation-delay: 0.3s; }
+    .step-card:nth-child(4) { animation-delay: 0.4s; }
+    .step-card:nth-child(5) { animation-delay: 0.5s; }
+    .step-card:nth-child(6) { animation-delay: 0.6s; }
+
+    /* ====== STYLES SECTION ====== */
+    .styles-section {
+      background: #111;
+      border-top: 3px solid #222;
+      border-bottom: 3px solid #222;
+      padding: 5rem 2rem;
+    }
+
+    .styles-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .style-card {
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.2s;
+      cursor: none;
+    }
+    .style-card:hover { transform: scale(1.05) rotate(1deg); }
+
+    .style-card .emoji { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .style-card h4 {
+      font-family: 'Bangers', cursive;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+    .style-card p { font-size: 0.85rem; color: #bbb; line-height: 1.5; }
+
+    .s1 { background: #1a1200; border: 2px solid var(--yellow); }
+    .s2 { background: #1a0000; border: 2px solid var(--red); }
+    .s3 { background: #001a06; border: 2px solid var(--green); }
+    .s4 { background: #00101a; border: 2px solid var(--blue); }
+    .s5 { background: #0e001a; border: 2px solid var(--purple); }
+
+    /* ====== TIPS SECTION ====== */
+    .tips-section { position: relative; }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .tip-card {
+      padding: 1.5rem;
+      border-radius: 10px;
+      background: #161616;
+      border-left: 4px solid var(--orange);
+      transition: transform 0.2s;
+    }
+    .tip-card:hover { transform: translateX(6px); }
+    .tip-card h4 { font-family: 'Bangers', cursive; font-size: 1.3rem; letter-spacing: 1px; color: var(--orange); margin-bottom: 0.4rem; }
+    .tip-card p { font-size: 0.9rem; color: #bbb; line-height: 1.6; }
+
+    /* ====== QUOTE BAND ====== */
+    .quote-band {
+      background: var(--yellow);
+      color: var(--black);
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-band::before {
+      content: '😂😂😂😂😂😂😂😂😂😂😂😂';
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.1;
+      top: -10px; left: -20px;
+      letter-spacing: 10px;
+    }
+    .quote-band blockquote {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.5;
+      position: relative;
+    }
+    .quote-band cite {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ====== INDIAN LEGEND ====== */
+    .legends-section { }
+
+    .legends-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .legend-card {
+      background: #161616;
+      border: 2px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .legend-card:hover {
+      border-color: var(--red);
+      transform: translateY(-6px);
+    }
+    .legend-card .avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1rem;
+      background: #222;
+    }
+    .legend-card h4 { font-family: 'Bangers', cursive; font-size: 1.3rem; letter-spacing: 1px; color: var(--white); }
+    .legend-card p { font-size: 0.8rem; color: #888; margin-top: 0.3rem; }
+    .legend-card .style-badge {
+      display: inline-block;
+      margin-top: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: #2a2a2a;
+      color: var(--yellow);
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #080808;
+      border-top: 3px solid #1f1f1f;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+    footer .logo {
+      font-family: 'Bangers', cursive;
+      font-size: 2.5rem;
+      letter-spacing: 4px;
+      color: var(--yellow);
+      text-shadow: 4px 4px 0 var(--red);
+      margin-bottom: 0.5rem;
+    }
+    footer p { color: #555; font-size: 0.85rem; margin-top: 0.5rem; }
+
+    /* ====== DIVIDER ====== */
+    .zigzag {
+      height: 30px;
+      background: linear-gradient(135deg, var(--black) 25%, transparent 25%) -20px 0,
+                  linear-gradient(225deg, var(--black) 25%, transparent 25%) -20px 0,
+                  linear-gradient(315deg, var(--black) 25%, transparent 25%),
+                  linear-gradient(45deg, var(--black) 25%, transparent 25%);
+      background-size: 40px 30px;
+      background-color: #111;
+    }
+
+    /* ====== JOKES PANEL ====== */
+    .jokes-search input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: #1c1c1c;
+      border: 2px solid #333;
+      border-radius: 8px;
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .jokes-search input:focus { border-color: var(--yellow); }
+
+    .jokes-grid {
+      display: grid;
+      gap: 0.6rem;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .joke-card {
+      background: #1c1c1c;
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      border-left: 3px solid var(--yellow);
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      transition: transform 0.15s;
+    }
+    .joke-card:hover { transform: translateX(4px); }
+    .joke-num {
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      color: var(--yellow);
+      opacity: 0.5;
+      min-width: 28px;
+    }
+    .joke-text { font-size: 0.88rem; color: #ddd; line-height: 1.5; }
+
+    .random-joke-btn {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      cursor: none;
+      box-shadow: 4px 4px 0 var(--red);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .random-joke-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--red); }
+
+    .random-joke-box {
+      margin-top: 1rem;
+      background: #1a1200;
+      border: 2px solid var(--yellow);
+      border-radius: 10px;
+      padding: 1.2rem;
+      font-size: 1rem;
+      color: var(--yellow);
+      font-family: 'Permanent Marker', cursive;
+      text-align: center;
+      line-height: 1.6;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    /* ====== CONFIDENCE PANEL ====== */
+    .conf-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: #1c1c1c;
+      border-left: 3px solid var(--yellow);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      transition: transform 0.2s;
+    }
+    .conf-card:hover { transform: translateX(5px); }
+    .conf-icon { font-size: 1.6rem; min-width: 32px; }
+    .conf-card h4 {
+      font-family: 'Bangers', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: var(--orange);
+      margin-bottom: 0.3rem;
+    }
+    .conf-card p { font-size: 0.85rem; color: #bbb; line-height: 1.6; }
+
+    /* ====== DAILY PRACTICE ====== */
+    .practice-day {
+      background: #1c1c1c;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .day-badge {
+      display: inline-block;
+      font-family: 'Bangers', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 0.7rem;
+    }
+    .practice-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .practice-item { font-size: 0.88rem; color: #ccc; padding: 0.3rem 0; border-bottom: 1px solid #2a2a2a; }
+    .practice-item:last-child { border-bottom: none; }
+    .practice-item strong { color: var(--yellow); }
+
+    /* ====== FLOATING HELP BUTTON ====== */
+    .help-fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px; height: 60px;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      border-radius: 50%;
+      font-family: 'Bangers', cursive;
+      font-size: 1.6rem;
+      cursor: none;
+      z-index: 8000;
+      box-shadow: 4px 4px 0 var(--red), 0 0 20px rgba(255,214,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      animation: fabPop 2s ease-in-out infinite;
+    }
+    .help-fab:hover {
+      transform: scale(1.15) rotate(-10deg);
+      box-shadow: 6px 6px 0 var(--red), 0 0 30px rgba(255,214,0,0.5);
+    }
+    @keyframes fabPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* ====== HELP MODAL ====== */
+    .help-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 9000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(6px);
+    }
+    .help-overlay.open { display: flex; }
+
+    .help-modal {
+      background: #141414;
+      border: 2px solid var(--yellow);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 640px;
+      width: 100%;
+      position: relative;
+      box-shadow: 8px 8px 0 var(--red);
+      animation: modalSlide 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .help-modal-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #2a2a2a;
+    }
+    .help-modal-header h2 {
+      font-family: 'Bangers', cursive;
+      font-size: 2.2rem;
+      letter-spacing: 3px;
+      color: var(--yellow);
+    }
+    .help-close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: 2px solid #444;
+      color: #aaa;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1.1rem;
+      cursor: none;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .help-close:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
+
+    .help-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .help-tab {
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      border: 2px solid #333;
+      background: none;
+      color: #888;
+      cursor: none;
+      transition: all 0.2s;
+    }
+    .help-tab.active {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--yellow);
+    }
+    .help-tab:hover:not(.active) { border-color: var(--yellow); color: var(--yellow); }
+
+    .help-panel { display: none; }
+    .help-panel.active { display: block; }
+
+    .help-item {
+      background: #1c1c1c;
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .help-item h4 {
+      font-family: 'Bangers', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: var(--orange);
+      margin-bottom: 0.3rem;
+    }
+    .help-item p { font-size: 0.88rem; color: #bbb; line-height: 1.6; }
+
+    .help-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 10px;
+      border: 2px solid #2a2a2a;
+      background: #1c1c1c;
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .contact-btn:hover { border-color: var(--yellow); background: #252500; transform: translateX(4px); }
+    .contact-btn .icon { font-size: 1.3rem; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 3px; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .step-card { flex-direction: column; }
+      .step-number { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Floating emojis -->
+  <span class="floating-emoji" style="left:5%; animation-duration:8s; animation-delay:0s;">😂</span>
+  <span class="floating-emoji" style="left:15%; animation-duration:11s; animation-delay:2s;">🎤</span>
+  <span class="floating-emoji" style="left:30%; animation-duration:9s; animation-delay:4s;">🎭</span>
+  <span class="floating-emoji" style="left:50%; animation-duration:13s; animation-delay:1s;">😆</span>
+  <span class="floating-emoji" style="left:70%; animation-duration:10s; animation-delay:3s;">🤣</span>
+  <span class="floating-emoji" style="left:85%; animation-duration:7s; animation-delay:5s;">⭐</span>
+  <span class="floating-emoji" style="left:92%; animation-duration:12s; animation-delay:0.5s;">🎤</span>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="spotlight"></div>
+    <div class="mic-icon">🎤</div>
+    <h1>COMEDIAN<br>BAN JAO!</h1>
+    <p class="hero-sub">Hasao duniya ko — ek joke ek time par.<br>Your complete guide to becoming a stand-up comedian.</p>
+    <a href="#steps" class="cta-btn">SHURU KARO 🚀</a>
+    <p style="margin-top:1.5rem; font-family:'Permanent Marker',cursive; color:var(--orange); font-size:1rem; position:relative; z-index:2;">by Umang Rawat 🎤</p>
+  </div>
+
+  <!-- STEPS -->
+  <section id="steps" class="steps-section">
+    <span class="section-label">STEP BY STEP GUIDE</span>
+    <h2 class="section-title" style="color:var(--yellow);">Comedy Ki<br>Seedhi Chadhao 🎯</h2>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <h3>Apni Zindagi Observe Karo</h3>
+          <p>Sabse bade comedians apni zindagi se hi material uthate hain. Family, school, society, train ka safar — sab kuch comedy ka source hai. Ek notebook rakho aur roz ek funny observation likho.</p>
+          <span class="step-tag" style="background:#1a1200; color:var(--yellow); border:1px solid var(--yellow);">🔍 OBSERVATION</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <h3>Comedy Ka Study Karo</h3>
+          <p>Kapil Sharma, Vir Das, Zakir Khan, Biswa Kalyan Rath — inhe dekho aur samjho. Sirf hasne ke liye nahi, balki unki timing, structure aur delivery ko analyze karo.</p>
+          <span class="step-tag" style="background:#001a06; color:var(--green); border:1px solid var(--green);">📺 STUDY</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <h3>Material Likho — Roz</h3>
+          <p>Comedy ek writing game hai. Roz 10 jokes likhne ki koshish karo, chahe 9 bakwaas nikle. Us ek killer joke ke liye hi sab karna padta hai. Quantity se quality aati hai.</p>
+          <span class="step-tag" style="background:#00101a; color:var(--blue); border:1px solid var(--blue);">✍️ WRITING</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">04</div>
+        <div class="step-content">
+          <h3>Apne Saamne Practice Karo</h3>
+          <p>Aaina ke saamne khade ho jao ya phone par record karo. Delivery, expressions, aur timing — sab rehearse karo. Pehli baar sharmana normal hai, par karte raho.</p>
+          <span class="step-tag" style="background:#0e001a; color:var(--purple); border:1px solid var(--purple);">🪞 PRACTICE</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">05</div>
+        <div class="step-content">
+          <h3>Open Mic Pe Perform Karo</h3>
+          <p>Real audience ke saamne perform karna zaroori hai. Open mics har sheher mein hote hain. 3–5 minute ka ek tight set taiyaar karo. Pehli baar flop bhi ho gaye toh koi baat nahi — sabne ki hai!</p>
+          <span class="step-tag" style="background:#1a0000; color:var(--red); border:1px solid var(--red);">🎙️ STAGE</span>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">06</div>
+        <div class="step-content">
+          <h3>Social Media Par Presence Banao</h3>
+          <p>Instagram Reels, YouTube Shorts — yahan apna content post karo. Ek viral video tumhari zindagi badal sakta hai. Consistency rakh, aur apni unique voice dhundo.</p>
+          <span class="step-tag" style="background:#001a06; color:var(--green); border:1px solid var(--green);">📱 ONLINE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMEDY STYLES -->
+  <div class="styles-section">
+    <div class="styles-inner">
+      <span class="section-label">FIND YOUR VOICE</span>
+      <h2 class="section-title" style="color:var(--white);">Kaisi Comedy<br>Karoge Tum? 🎭</h2>
+
+      <div class="styles-grid">
+        <div class="style-card s1">
+          <div class="emoji">🧍</div>
+          <h4 style="color:var(--yellow);">STAND-UP</h4>
+          <p>Ek mic, ek stage, aur tum. Seedha audience se baat karo. Sabse classic form.</p>
+        </div>
+        <div class="style-card s2">
+          <div class="emoji">👀</div>
+          <h4 style="color:var(--red);">OBSERVATIONAL</h4>
+          <p>Roz ki zindagi ki funny cheezein pakad ke hasao. "Ye kyun hota hai?" wala comedy.</p>
+        </div>
+        <div class="style-card s3">
+          <div class="emoji">📖</div>
+          <h4 style="color:var(--green);">STORYTELLING</h4>
+          <p>Apni real ya fictional kahaniyaan sunao. Zakir Khan ki style yahi hai.</p>
+        </div>
+        <div class="style-card s4">
+          <div class="emoji">🌐</div>
+          <h4 style="color:var(--blue);">SATIRICAL</h4>
+          <p>Society, politics, aur system par intelligent tarike se chutkule maaro.</p>
+        </div>
+        <div class="style-card s5">
+          <div class="emoji">🤪</div>
+          <h4 style="color:var(--purple);">ABSURDIST</h4>
+          <p>Kuch bhi unexpected aur weird. Logic tod do — audience ko confuse karke hasao.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="zigzag"></div>
+
+  <!-- TIPS -->
+  <section class="tips-section">
+    <span class="section-label">PRO TIPS</span>
+    <h2 class="section-title" style="color:var(--orange);">Comedian Ki<br>Secret Tricks 🤫</h2>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>⏱️ Timing Sab Kuch Hai</h4>
+        <p>Same joke different timing par alag reaction deta hai. Pause ka use karo — silence bhi comedy ka hissa hai.</p>
+      </div>
+      <div class="tip-card">
+        <h4>💥 Rule of Three</h4>
+        <p>Teen cheezein bolo — pehli do normal, teesri unexpected. Ye formula hamesha kaam karta hai.</p>
+      </div>
+      <div class="tip-card">
+        <h4>🪝 Strong Opening</h4>
+        <p>Pehle 30 seconds mein audience ko pakad lo. Ek killer line se shuru karo.</p>
+      </div>
+      <div class="tip-card">
+        <h4>😬 Fail Karna Zaroori Hai</h4>
+        <p>Har comedian stage par flop hua hai. Ye ek sikha dene wali process hai — ghabrao mat.</p>
+      </div>
+      <div class="tip-card">
+        <h4>📝 Jokes Ko Edit Karo</h4>
+        <p>Pehla draft hamesha rough hota hai. Baar baar edit karo — har extra word kaato.</p>
+      </div>
+      <div class="tip-card">
+        <h4>💡 Apna Angle Dhundo</h4>
+        <p>Koi cheez jo sirf tumhari hai — tumhari family, tumhara sheher, tumhari struggle. Wahi unique banata hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-band">
+    <blockquote>"Comedy is tragedy plus time — aur thodi si himmat."</blockquote>
+    <cite>— Every great comedian ever</cite>
+  </div>
+
+  <!-- LEGENDS -->
+  <section class="legends-section">
+    <span class="section-label">INSPIRATION</span>
+    <h2 class="section-title" style="color:var(--white);">Indian Comedy<br>Ke Sitare ⭐</h2>
+
+    <div class="legends-grid">
+      <div class="legend-card">
+        <div class="avatar">😄</div>
+        <h4>Zakir Khan</h4>
+        <p>Indore se Mumbai tak</p>
+        <span class="style-badge">STORYTELLING</span>
+      </div>
+      <div class="legend-card">
+        <div class="avatar">🎭</div>
+        <h4>Kapil Sharma</h4>
+        <p>Amritsar ka sitara</p>
+        <span class="style-badge">IMPROVISATION</span>
+      </div>
+      <div class="legend-card">
+        <div class="avatar">🧠</div>
+        <h4>Vir Das</h4>
+        <p>International stage par</p>
+        <span class="style-badge">SATIRE</span>
+      </div>
+      <div class="legend-card">
+        <div class="avatar">🎤</div>
+        <h4>Biswa Kalyan</h4>
+        <p>Engineer to comedian</p>
+        <span class="style-badge">OBSERVATIONAL</span>
+      </div>
+      <div class="legend-card">
+        <div class="avatar">😂</div>
+        <h4>Kenny Sebastian</h4>
+        <p>Music + comedy combo</p>
+        <span class="style-badge">MUSICAL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">🎤 LAUGH STAR</div>
+    <p>Har comedian ki journey ek pehle joke se shuru hoti hai.</p>
+    <p style="margin-top:1.5rem; color:#333;">Tum bhi karo shuruat — duniya teri hassi ka intezaar kar rahi hai. 😄</p>
+    <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid #1f1f1f;">
+      <p style="font-family:'Permanent Marker',cursive; font-size:1.1rem; color:var(--yellow);">✨ Created by Umang Rawat ✨</p>
+      <p style="color:#444; font-size:0.8rem; margin-top:0.4rem;">Future Comedian 🎤 | India ka Agle Bada Star ⭐</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING HELP BUTTON -->
+  <button class="help-fab" id="helpFab" title="Help">❓</button>
+
+  <!-- HELP MODAL -->
+  <div class="help-overlay" id="helpOverlay">
+    <div class="help-modal">
+      <button class="help-close" id="helpClose">✕</button>
+
+      <div class="help-modal-header">
+        <span style="font-size:2rem;">🆘</span>
+        <h2>MADAD CHAHIYE?</h2>
+      </div>
+
+      <!-- Tabs -->
+      <div class="help-tabs">
+        <button class="help-tab active" data-tab="faq">❓ FAQ</button>
+        <button class="help-tab" data-tab="jokes">😂 50 Jokes</button>
+        <button class="help-tab" data-tab="confidence">💪 Confidence</button>
+        <button class="help-tab" data-tab="practice">🗓️ Daily Practice</button>
+        <button class="help-tab" data-tab="guide">📖 Guide</button>
+        <button class="help-tab" data-tab="contact">📞 Contact</button>
+      </div>
+
+      <!-- FAQ Panel -->
+      <div class="help-panel active" id="tab-faq">
+        <div class="help-item">
+          <h4>🤔 Comedian banne ke liye kya karna chahiye?</h4>
+          <p>Pehle apni zindagi observe karo, material likho, aur open mic par perform karo. Oopar diye gaye 6 steps follow karo — step by step!</p>
+        </div>
+        <div class="help-item">
+          <h4>😰 Stage fright hai, kya karoon?</h4>
+          <p>Ghabrao mat! Pehle dosto ke saamne practice karo, phir chhote open mics join karo. Har comedian ka pehla set nervous hota hai.</p>
+        </div>
+        <div class="help-item">
+          <h4>✍️ Jokes kaise likhoon?</h4>
+          <p>Roz apni zindagi ki funny cheezein note karo. Setup (situation) aur punchline (twist) ka structure follow karo. Baar baar edit karo.</p>
+        </div>
+        <div class="help-item">
+          <h4>🎙️ Open mic kahan milega?</h4>
+          <p>Apne sheher ke comedy clubs, cafes, ya social media groups search karo. Mumbai, Delhi, Bangalore, Pune — har jagah open mics hote hain.</p>
+        </div>
+        <div class="help-item">
+          <h4>📱 Social media se kaise shuruat karoon?</h4>
+          <p>Instagram Reels ya YouTube Shorts par 30–60 second ke funny clips daalo. Consistent raho — week mein kam se kam 2–3 videos!</p>
+        </div>
+      </div>
+
+      <!-- JOKES PANEL -->
+      <div class="help-panel" id="tab-jokes">
+        <p style="color:#888;font-size:0.85rem;margin-bottom:1rem;">😂 50 Hindi/Hinglish jokes — stage par ya dosto mein try karo!</p>
+        <div class="jokes-search">
+          <input type="text" id="jokeSearch" placeholder="🔍 Joke dhundo..." />
+        </div>
+        <div class="jokes-grid" id="jokesGrid"></div>
+        <button class="random-joke-btn" id="randomJokeBtn">🎲 Random Joke Dikhao!</button>
+        <div class="random-joke-box" id="randomJokeBox" style="display:none;"></div>
+      </div>
+
+      <!-- CONFIDENCE PANEL -->
+      <div class="help-panel" id="tab-confidence">
+        <p style="color:#888;font-size:0.85rem;margin-bottom:1.2rem;">💪 Ye tips regularly follow karo — confidence khud aa jayega!</p>
+
+        <div class="conf-card" style="border-left-color:var(--yellow);">
+          <div class="conf-icon">🪞</div>
+          <div>
+            <h4>Mirror Ke Saamne Baat Karo</h4>
+            <p>Roz subah 5 minute aaine ke saamne khade ho. Apna naam lo, apna introduction do jaisa stage par karte ho. Expressions dekho, smile dekho. Ye sabse powerful exercise hai — jo comedian dikh raha hai woh tum ho!</p>
+          </div>
+        </div>
+
+        <div class="conf-card" style="border-left-color:var(--green);">
+          <div class="conf-icon">🗣️</div>
+          <div>
+            <h4>Khud Se Zor Se Bolo</h4>
+            <p>Ghar mein akele apne jokes zor se bolo — whisper nahi, full voice! Awaaz ki power se hi confidence aata hai. Pehle din awkward lagega, par 7 din mein fark dikhega.</p>
+          </div>
+        </div>
+
+        <div class="conf-card" style="border-left-color:var(--blue);">
+          <div class="conf-icon">📹</div>
+          <div>
+            <h4>Khud Ko Record Karo</h4>
+            <p>Phone rakh ke apna 2 minute ka set record karo. Phir dekho — kahan ruke, kahan hasna chahiye tha, kahan aankh milai. Ye sabse honest feedback hai jo tum kabhi pao ge.</p>
+          </div>
+        </div>
+
+        <div class="conf-card" style="border-left-color:var(--orange);">
+          <div class="conf-icon">🧍</div>
+          <div>
+            <h4>Body Language Power Pose</h4>
+            <p>Stage par jaane se pehle 2 minute ke liye "Superman pose" karo — seena taano, haath kamar par. Research kehti hai ye pose confidence hormones release karta hai. Haan, sach mein!</p>
+          </div>
+        </div>
+
+        <div class="conf-card" style="border-left-color:var(--purple);">
+          <div class="conf-icon">👥</div>
+          <div>
+            <h4>Dosto Ke Saamne Pehle Try Karo</h4>
+            <p>Family ya close friends ko audience banao. Unke reactions se seekho — kahan hanse, kahan nahi hanse. Ye safe space hai jahan galti karna bilkul theek hai.</p>
+          </div>
+        </div>
+
+        <div class="conf-card" style="border-left-color:var(--red);">
+          <div class="conf-icon">🧠</div>
+          <div>
+            <h4>Negative Self-Talk Band Karo</h4>
+            <p>"Main kar nahi sakta", "Log hasenge mujhpe" — ye sochna chhodo. Jab bhi aisa khayal aaye, khud se bolo: "Main seekh raha hoon aur mujhe mauka milega." Comedian ka pehla tool confidence, dusra jokes hai.</p>
+          </div>
+        </div>
+
+        <div class="conf-card" style="border-left-color:var(--yellow);">
+          <div class="conf-icon">📖</div>
+          <div>
+            <h4>Roz Ek Affirmation Likho</h4>
+            <p>Subah uthke ek line likho jaise: "Main ek zabardast comedian hoon." Ye cheesy lagta hai, par mind isse seriously leta hai. 21 din try karo — fark zaroor dikhega.</p>
+          </div>
+        </div>
+
+        <div class="conf-card" style="border-left-color:var(--green);">
+          <div class="conf-icon">🎤</div>
+          <div>
+            <h4>Flop Hone Se Daro Mat</h4>
+            <p>Stage par ek joke flop hua? Muskurao aur aage bado. Audience respect karti hai uss comedian ko jo flop ke baad bhi khada rehta hai. Ye bhi confidence ka hissa hai.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAILY PRACTICE PANEL -->
+      <div class="help-panel" id="tab-practice">
+        <p style="color:#888;font-size:0.85rem;margin-bottom:1.2rem;">🗓️ Ye daily routine follow karo — 30 din mein comedian ban jaoge!</p>
+
+        <div class="practice-day">
+          <div class="day-badge" style="background:var(--yellow);color:#000;">SUBAH</div>
+          <div class="practice-list">
+            <div class="practice-item">⏰ <strong>5 min</strong> — Mirror ke saamne apna intro do</div>
+            <div class="practice-item">📖 <strong>10 min</strong> — Koi ek comedian ka set dekho aur timing note karo</div>
+            <div class="practice-item">✍️ <strong>10 min</strong> — 5 naye jokes likhne ki koshish karo (chahe bakwaas ho)</div>
+          </div>
+        </div>
+
+        <div class="practice-day">
+          <div class="day-badge" style="background:var(--orange);color:#000;">DOPAHAR</div>
+          <div class="practice-list">
+            <div class="practice-item">👀 <strong>Observe</strong> — Aaj jo funny cheez dekhi/suni, usse note karo</div>
+            <div class="practice-item">💬 <strong>5 min</strong> — Dost ya family ko ek joke sunao</div>
+          </div>
+        </div>
+
+        <div class="practice-day">
+          <div class="day-badge" style="background:var(--red);color:#fff;">SHAAM</div>
+          <div class="practice-list">
+            <div class="practice-item">📹 <strong>10 min</strong> — Apna 2 min set record karo aur dekho</div>
+            <div class="practice-item">✂️ <strong>10 min</strong> — Subah ke jokes edit karo — ek best joke chunao</div>
+            <div class="practice-item">📱 <strong>Optional</strong> — Social media ke liye ek short clip banao</div>
+          </div>
+        </div>
+
+        <div class="practice-day">
+          <div class="day-badge" style="background:var(--purple);color:#fff;">HAFTA MEIN EK BAAR</div>
+          <div class="practice-list">
+            <div class="practice-item">🎙️ <strong>Open Mic</strong> — Ya friends ke saamne 5 min ka set karo</div>
+            <div class="practice-item">📓 <strong>Review</strong> — Is hafte ka best joke kaun sa tha? Kyun?</div>
+            <div class="practice-item">🎯 <strong>Goal Set Karo</strong> — Agli hafte kya improve karna hai?</div>
+          </div>
+        </div>
+
+        <div class="help-item" style="margin-top:1rem;border-left-color:var(--green);">
+          <h4>💡 Yaad Rakho</h4>
+          <p>Comedy ek skill hai, talent nahi. Roz practice karo — 30 din baad tum khud fark dekhoge. Shuruat chhoti ho sakti hai, par ruko mat!</p>
+        </div>
+      </div>
+
+      <!-- Quick Guide Panel -->
+      <div class="help-panel" id="tab-guide">
+        <div class="help-item">
+          <h4>🗺️ Is Website Ka Use Kaise Karein</h4>
+          <p>"SHURU KARO" button dabaao aur 6 steps padho. Upar se neeche scroll karo — steps, styles, tips, aur legends — sab kuch hai!</p>
+        </div>
+        <div class="help-item">
+          <h4>🎭 Comedy Style Kaise Chunein</h4>
+          <p>"Kaisi Comedy Karoge Tum?" section mein jaao. 5 styles diye gaye hain — jo tumhari personality se match kare, woh chunlo.</p>
+        </div>
+        <div class="help-item">
+          <h4>⭐ Legends Se Seekho</h4>
+          <p>Page ke neeche "Indian Comedy Ke Sitare" section mein famous Indian comedians ke baare mein padho aur unse inspire ho.</p>
+        </div>
+        <div class="help-item">
+          <h4>🤫 Pro Tips Section</h4>
+          <p>Timing, Rule of Three, Strong Opening — ye sab tips stage par perform karne se pehle zaroor padho!</p>
+        </div>
+      </div>
+
+      <!-- Contact Panel -->
+      <div class="help-panel" id="tab-contact">
+        <p style="color:#888; font-size:0.9rem; margin-bottom:1rem;">Koi aur sawaal hai? Humse sampark karo! 😄</p>
+        <div class="help-contact">
+          <a href="mailto:help@laughstar.com" class="contact-btn">
+            <span class="icon">📧</span>
+            <span>help@laughstar.com par email karo</span>
+          </a>
+          <a href="#" class="contact-btn">
+            <span class="icon">📸</span>
+            <span>Instagram par follow karo @LaughStar</span>
+          </a>
+          <a href="#" class="contact-btn">
+            <span class="icon">▶️</span>
+            <span>YouTube channel subscribe karo</span>
+          </a>
+          <a href="#" class="contact-btn">
+            <span class="icon">💬</span>
+            <span>WhatsApp Community join karo</span>
+          </a>
+        </div>
+        <p style="color:#444; font-size:0.8rem; margin-top:1.2rem; text-align:center;">Hum 24 ghante mein jawab denge! 🙏</p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('click', () => {
+      cursor.classList.add('clicked');
+      setTimeout(() => cursor.classList.remove('clicked'), 200);
+    });
+
+    // 50 Jokes
+    const jokes = [
+      "Maine doctor se kaha, 'Mujhe neend nahi aati.' Doctor bola, 'Ek boring film dekho.' Maine kaha, 'Wahi toh problem hai — main khud boring hoon!'",
+      "Papaji ne kaha, 'Beta, mehnat karo toh safalta milti hai.' Maine kaha, 'Papa, lift bhi toh ki hai aapne!'",
+      "Teacher: 'Bata, duniya mein sabse zyada kya hai?' Student: 'Homework, ma'am!'",
+      "Interview mein pucha, 'Apni weakness bataao.' Maine kaha, 'Main bahut honest hoon.' HR ne kaha, 'Ye toh weakness nahi.' Maine kaha, 'Mujhe nahi lagta aapki parwah.'",
+      "Ghar pe WiFi band tha — pata chala family bhi hoti hai.",
+      "Dost ne kaha, 'Tu bahut change ho gaya hai.' Maine kaha, 'Tera number save nahi tha — tujhe pehchana hi nahi.'",
+      "Mummy ne bola, 'Ghar saaf karo.' Maine sab kuch bed ke neeche thel diya. Cleaning done!",
+      "Rishtedar: 'Beta, paisa kamaao.' Main: 'Aap toh paisa kamate ho, phir bhi idhar aaye ho?'",
+      "Gym join kiya, pehle din 5 kg wajan uthaya. Doosre din muscle pain. Teesre din gym chhod diya. 1 saal ki membership waste.",
+      "Diet pe tha. Cake dekha. Diet kal se.",
+      "Nanad ne kaha, 'Bhabhi, aap ghar sambhalti ho ya nahi?' Maine kaha, 'Ji, Sansad ke log bhi kehte hain sambhaalte hain — dikhta kisi ko nahi.'",
+      "Boss ne bola, 'Tum late aate ho roz.' Maine kaha, 'Sir, main consistent hoon — kya ye quality nahi?'",
+      "Train mein seat nahi mili. Zindagi bhi aise hi hai — sab reserved hai, hum general mein khade hain.",
+      "Ammi ne poochha, 'Kitne baje soye?' Maine kaha, 'Jab ankhein band ho gayi.' Usne kaha, 'Seedha jawab do.' Maine kaha, '4 baje.' Usne fridge band kar diya.",
+      "Exam mein question aaya, 'Sukh kya hai?' Maine likha, 'Jab paper easy ho.' Teacher ne zero diya. Unhein khushi nahi mili.",
+      "Auto waale ne kaha, 'Bhaiya 200 rupay.' Maine kaha, '100 mein chaloge?' Usne bola, 'Nahi.' Maine kaha, 'Chalte chalte soch lena.' Woh chala gaya.",
+      "Ladki ne reject kiya. Bura laga. Phir pizza khaya. Sab theek.",
+      "Papa: 'Beta doctor bano.' Main: 'Kyon?' Papa: 'Izzat hoti hai.' Main: 'Aap toh engineer hain, kahan izzat hai?' Papa: '...'",
+      "Kapde ironing karte waqt phone aaya. Kapde chhod diye. Phone pe baat ki. Kapde pe baith gaya. Dobara ironing ki.",
+      "Dost ne kaha, 'Tu kabhi nahi sudherega.' Maine kaha, 'Main vintage hoon — improve nahi hota, appreciate hota hoon!'",
+      "Marriage ke baad pata chala — 'haan' ek word nahi, ek lifestyle hai.",
+      "Biwi ne kaha, 'Mujhe samjho.' Maine kaha, 'Main try kar raha hoon 5 saal se.' Usne kaha, 'Zyada time lag raha hai.' Maine kaha, 'Main slow learner hoon.'",
+      "Maa ne kaha, 'Padh lo beta.' Maine kaha, 'YouTube dekh raha hoon.' Usne kaha, 'Wahan kya sikh rahe ho?' Maine kaha, 'Cooking.' Usne kaha, 'Toh khana bana do.'",
+      "Social media pe likha, 'Feeling blessed.' Real life mein auto ka intezaar kar raha tha baarish mein.",
+      "Naukri mein promote nahi hua. Sabne kaha, 'Experience badhega.' Mere paise nahi badhe, experience badha.",
+      "Chai peene ki aadat hai. Doctor ne mana kiya. Chai peeta hoon, guilt feel karta hoon, phir ek aur peeta hoon.",
+      "Dadi ne pucha, 'Shaadi kab karoge?' Maine kaha, 'Jab sahi ladki mile.' Unhone kaha, 'Hum dhundh denge.' Maine kaha, 'Nahi nahi, main khud...' Bahut der ho chuki thi.",
+      "Office mein lunch time par sab akele mobile dekhte hain. Hum social creatures hain.",
+      "Mere jokes sunke log haste nahi — sochte hain. Main intellectual comedian hoon.",
+      "Subah alarm lagaya 6 baje. 6 baje snooze kiya. 6:09 snooze. 6:18 snooze. 9 baje uthha. Aaj ki planning cancelled.",
+      "Paise bachane ki koshish karte hain. Amazon sale aati hai. Paise nahi bache.",
+      "Nayi jagah shift hua. Pehle din neighbours se mila. Doosre din headphones lagaaye.",
+      "College mein socha tha, 'Naukri milegi toh sab achha hoga.' Naukri mili. Aur sawaal mila.",
+      "Khud se bola, 'Aaj productive rahenge.' Netflix ne kaha, 'Next episode?'",
+      "Chhota tha toh socha tha, 'Bada hoonga toh jo chahoon woh khaoon.' Ab bada hoon. Doctor ne list di hai kya nahi khaana.",
+      "Zindagi ek imtihaan hai jisme syllabus nahi hota.",
+      "Log kehte hain, 'Positive soch rakho.' Main positive soch raha hoon — positive ki aadat hai mushkil hoti hai!",
+      "Mirror ke saamne gaya. Mirror ne aankh nahi mili. Sharminda ho gaya.",
+      "Mummy ka phone aaya. 3 second mein uthaya. Unhone bola, 'Gaya tha kahan?' Maine kaha, 'Saans le raha tha.'",
+      "Ghar pe khana khaya. Restaurant yaad aaya. Restaurant gaya. Ghar ka khana yaad aaya.",
+      "Pehle bhi akela tha, ab bhi akela hoon — par ab WiFi hai, toh theek hai.",
+      "Dost bola, 'Life is short.' Maine bola, 'Isliye toh so jaata hoon jaldi.'",
+      "Ek aadmi itna seedha tha ki GPS bhi uss se rasta poochta tha.",
+      "Sapne mein celebrity se mila. Uthke yaad nahi raha kaun tha. Zindagi.",
+      "School mein teacher ne bola, 'Tum kuch nahi bano ge.' Ab main comedian hoon — technically woh sahi nikle.",
+      "Rishtedar bole, 'Beta healthy raho.' Phir ghar pe mithai laaye. Healthy rehna khud tay karo.",
+      "Office ka printer hamesha tabhi kharab hota hai jab deadline ho.",
+      "Koi kuch nahi maangta mere se — sirf password, charger aur thoda sa waqt.",
+      "Zindagi mein itne turns aaye ki main roundabout ban gaya hoon.",
+      "Ek baar khush tha. Sochne laga kyun. Tab se nahi hoon."
+    ];
+
+    function renderJokes(filter = '') {
+      const grid = document.getElementById('jokesGrid');
+      const filtered = jokes.filter(j => j.toLowerCase().includes(filter.toLowerCase()));
+      grid.innerHTML = filtered.map((j, i) =>
+        `<div class="joke-card"><span class="joke-num">${String(i+1).padStart(2,'0')}</span><span class="joke-text">${j}</span></div>`
+      ).join('');
+    }
+    renderJokes();
+
+    document.getElementById('jokeSearch').addEventListener('input', e => renderJokes(e.target.value));
+
+    document.getElementById('randomJokeBtn').addEventListener('click', () => {
+      const box = document.getElementById('randomJokeBox');
+      const j = jokes[Math.floor(Math.random() * jokes.length)];
+      box.textContent = '"' + j + '"';
+      box.style.display = 'block';
+    });
+
+    // Help Modal
+    const helpFab = document.getElementById('helpFab');
+    const helpOverlay = document.getElementById('helpOverlay');
+    const helpClose = document.getElementById('helpClose');
+
+    helpFab.addEventListener('click', () => helpOverlay.classList.add('open'));
+    helpClose.addEventListener('click', () => helpOverlay.classList.remove('open'));
+    helpOverlay.addEventListener('click', e => { if (e.target === helpOverlay) helpOverlay.classList.remove('open'); });
+
+    // Tabs
+    document.querySelectorAll('.help-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.help-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.help-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.style.opacity = '1';
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.step-card, .tip-card, .legend-card').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
